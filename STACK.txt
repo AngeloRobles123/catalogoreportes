@@ -1,0 +1,71 @@
+=========================================================
+  EXPLORANDES - CATÁLOGO CENTRAL DE REPORTES
+  Stack Técnico y Contenido de la Aplicación
+=========================================================
+
+---------------------------------------------------------
+  STACK TÉCNICO
+---------------------------------------------------------
+
+FRONTEND
+  Framework    : React 19
+  Build Tool   : Vite 8
+  Estilos      : Tailwind CSS v4 (via @tailwindcss/postcss)
+  Tipografía   : DM Sans / DM Serif Display (@fontsource)
+  Íconos       : Lucide React
+  Gráficas     : Recharts
+  HTTP Client  : Axios
+
+BACKEND
+  Lenguaje     : Python (Flask)
+  API REST     : Flask + Flask-CORS
+  Base de datos: Supabase (PostgreSQL en la nube)
+  Config       : python-dotenv (.env)
+
+INFRAESTRUCTURA
+  BD Cloud     : Supabase (PostgreSQL)
+  Dev Server   : Vite Dev Server (localhost:5173)
+  API Server   : Flask (localhost:5000)
+
+---------------------------------------------------------
+  CONTENIDO DE LA APLICACIÓN
+---------------------------------------------------------
+
+Dashboard ejecutivo de Explorandes para gestión interna
+de reportes. Permite a los equipos encontrar, filtrar
+y acceder a cualquier reporte empresarial desde un
+único punto centralizado.
+
+SECCIONES PRINCIPALES:
+
+1. KPIs superiores
+   - Total de reportes registrados
+   - Número de áreas con reportes
+   - Número de categorías únicas
+   - Líder con más reportes asignados
+
+2. Barra de filtros inteligente
+   - Búsqueda por nombre, líder, área y categoría
+   - Selector de Área (dropdown personalizado)
+   - Selector de Categoría (filtra según área elegida)
+   - Botón de reset para limpiar filtros
+
+3. Tabla de reportes
+   - Nombre del reporte
+   - Área y Categoría (con badges de color)
+   - Responsable (con avatar con inicial)
+   - Botón de acceso directo al reporte (SharePoint)
+
+4. Panel lateral derecho
+   - Gráfico de barras: Reportes por Área
+   - Ranking: Top 5 Responsables con más reportes
+
+---------------------------------------------------------
+  DISEÑO
+---------------------------------------------------------
+  Tema         : Dark Mode (Slate-900 + Amber-500)
+  Estilo       : Glassmorphism (glass-card con blur)
+  Tipografía   : DM Sans para UI, DM Serif para títulos
+  Animaciones  : Fade-in escalonado en cards y tabla
+
+=========================================================

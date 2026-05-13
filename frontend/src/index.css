@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@source "./**/*.{js,jsx,ts,tsx}";
+
+@theme {
+  --text-2xs: 0.625rem;   /* 10px — replaces text-[10px] */
+  --text-3xs: 0.5625rem;  /* 9px  — replaces text-[9px]  */
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Design Tokens ──────────────────────────────────── */
+:root {
+  --bg-primary:    #E8DDD0;
+  --bg-card:       rgba(245, 239, 230, 0.92);
+  --border-glass:  #D9CDBF;
+  --accent:        #C25B35;
+  --accent-hover:  #A34A28;
+  --accent-secondary: #4A5240;
+  --text-primary:  #3D2B1F;
+  --text-muted:    #8A7060;
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base ───────────────────────────────────────────── */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Glassmorphism Cards ────────────────────────────── */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(61, 43, 31, 0.08);
+  padding: 2rem; /* p-8 (32px) */
+  transition: all 0.3s ease;
+}
+
+.card-title-row {
+  margin-bottom: 1.5rem !important;
+}
+
+.glass-card-no-padding {
+  padding: 0 !important;
+}
+
+/* ── Table Styling ──────────────────────────────────── */
+.glass-card table th,
+.glass-card table td {
+  padding: 1.25rem 1.5rem !important;
+  vertical-align: middle;
+}
+
+.table-header-row {
+  padding: 2rem 2.5rem !important;
+}
+
+/* ── Layout Containers ──────────────────────────────── */
+.container-center {
+  width: 96% !important;
+  max-width: 1800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ── Custom Scrollbar ───────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(61, 43, 31, 0.15);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(194, 91, 53, 0.35);
+}
+
+/* ── Aurora Background ──────────────────────────────── */
+.aurora-blob {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(194, 91, 53, 0.10) 0%, rgba(194, 91, 53, 0) 70%);
+  animation: aurora-drift 22s infinite alternate ease-in-out;
+}
+
+.aurora-blob-blue {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(74, 82, 64, 0.10) 0%, rgba(74, 82, 64, 0) 70%);
+  animation: aurora-drift 28s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  33%  { transform: translate(60px, 40px) scale(1.08); }
+  66%  { transform: translate(-30px, 80px) scale(0.95); }
+  100% { transform: translate(40px, -40px) scale(1.05); }
+}
+
+/* ── Select / Dropdown fix ──────────────────────────── */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #FFFFFF;
+  color: #3D2B1F;
+}
+
+select option {
+  background-color: #FFFFFF;
+  color: #3D2B1F;
+}
+
+/* ── Animations ─────────────────────────────────────── */
+.v-fade-in {
+  animation: v-fade-in-anim 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes v-fade-in-anim {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(61, 43, 31, 0.15);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(61, 43, 31, 0.25);
+}
+
+/* ── Selection ──────────────────────────────────────── */
+::selection {
+  background: rgba(194, 91, 53, 0.25);
+  color: #3D2B1F;
+}
+
+/* ── Text truncation ────────────────────────────────── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
